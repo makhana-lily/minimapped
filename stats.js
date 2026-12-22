@@ -9,12 +9,14 @@
   }
   const PUZZLE = Math.max(1, dayNumber(new Date()));
   const live = s => (s.last >= PUZZLE - 1 ? s.streak || 0 : 0);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const pct = (a, b) => (b ? Math.round(100 * (a || 0) / b) : 0);
 
   //stat tiles + bars
   const tiles = items => `<div class="stats-row" style="grid-template-columns:repeat(${items.length},1fr)">` +
-    items.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("") + `</div>`;
+    items.map(([n, l]) => `<div><b>${esc(n)}</b><span>${l}</span></div>`).join("") + `</div>`;
   function bars(title, labels, counts, today) {
+    counts = labels.map((_, i) => Number(counts[i]) || 0);   //saved numbers only
     const max = Math.max(1, ...counts);
     return `<h3>${title}</h3><div class="dist">` + counts.map((n, i) =>
       `<div class="dist-row"><span class="dist-label">${labels[i]}</span><div class="dist-bar${i === today ? " today" : ""}"

@@ -5,16 +5,21 @@
   const SECTIONS = ["daily", "draw", "music"];
   const $ = id => document.getElementById(id);
 
+  //weird links go home instead of a blank page
+  const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const decode = s => { try { return decodeURIComponent(s); } catch { return null; } };
+
   //which screen are we on
   function parse(hash) {
     const h = hash.replace(/^#/, "");
     if (h === "free") return { screen: "free", mode: "guess" };
     const f = h.match(/^free-(guess|draw|music)$/);
     if (f) return { screen: "free", mode: f[1] };
-    if (SECTION[h]) return { screen: "daily", mode: h };
+    if (has(SECTION, h)) return { screen: "daily", mode: h };
     if (h === "kartography" || h.startsWith("kartography/")) return { screen: "practice", parts: h.split("/").slice(1) };
     const p = h.match(/^pr-(draw):(.+)$/);
-    if (p) return { screen: "pr", mode: p[1], id: decodeURIComponent(p[2]) };
+    const id = p && decode(p[2]);
+    if (id) return { screen: "pr", mode: p[1], id };
     return { screen: "home" };
   }
 
@@ -48,7 +53,7 @@
       const playApi = window.MinimappedPlay || {};
       const mode = r.mode;
       const allowedPracticeModes = ["draw"];
-      if (allowedPracticeModes.includes(mode) && Object.prototype.hasOwnProperty.call(playApi, mode)) {
+      if (allowedPracticeModes.includes(mode) && has(playApi, mode)) {
         const play = playApi[mode];
         if (typeof play === "function") play(r.id);
       }

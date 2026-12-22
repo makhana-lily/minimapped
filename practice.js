@@ -509,7 +509,8 @@
   window.addEventListener("resize", () => { if (document.querySelector(".pr-cups")) fitCups(); });
   function back() {
     const m = location.hash.match(/^#pr-(?:guess|draw|music):(.+)$/);
-    return m ? backOf[decodeURIComponent(m[1])] || ROOT : ROOT;
+    let id = ""; try { id = m ? decodeURIComponent(m[1]) : ""; } catch {}
+    return Object.prototype.hasOwnProperty.call(backOf, id) ? backOf[id] : ROOT;
   }
   window.MinimappedPractice = { render, back };
 })();

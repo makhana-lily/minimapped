@@ -658,7 +658,8 @@
   $("draw-skip").hidden = !UNLIMITED || !!(C_ && C_.PRACTICE);
   if (C_ && C_.itemBox) C_.itemBox("draw-hud", () => { resizePad(); nextTrack(); });
   (window.MinimappedPlay = window.MinimappedPlay || {}).draw = id => {
-    if (!DRAW[id] || !byId[id]) return;
+    const has = o => Object.prototype.hasOwnProperty.call(o, id);
+    if (!has(DRAW) || !has(byId)) return;
     resizePad(); nextTrack(id);
   };
 

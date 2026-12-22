@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <!-- only load stuff from this site -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Minimapped</title>
   <meta name="description" content="A daily guessing game: name the Mario Kart track from its minimap.">
@@ -38,12 +40,7 @@
       <svg viewBox="0 0 30 12" aria-hidden="true"><path d="M3 1h8l-2 10H1z" fill="#ffd400"/><path d="M12.5 1h8l-2 10h-8z" fill="#6b675e"/><path d="M22 1h8l-2 10h-8z" fill="#6b675e"/></svg>
     </button>
   </header>
-  <script>
-    if (!/^#(guess|draw|music|free|kartography|pr-)/.test(location.hash)) {
-      document.getElementById("top-logo").classList.add("on-home");
-      document.querySelector(".topbar-center").classList.add("on-home");
-    }
-  </script>
+  <script src="home-logo.js"></script>
 
   <!-- home -->
   <main class="home" id="home" hidden>

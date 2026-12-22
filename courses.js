@@ -244,7 +244,7 @@
     const el = document.getElementById(id);
     if (!el) return;
     el.innerHTML = `<span class="hud-mode"></span>
-      <span class="hud-main">${FLAG}<span class="hud-big">${big}${of !== undefined ? `<small>/${of}</small>` : unit ? `<small>${unit}</small>` : ""}</span></span>
+      <span class="hud-main">${FLAG}<span class="hud-big">${escHtml(big)}${of !== undefined ? `<small>/${escHtml(of)}</small>` : unit ? `<small>${escHtml(unit)}</small>` : ""}</span></span>
       <span class="hud-sub"></span>`;
     el.querySelector(".hud-mode").textContent = mode;
     el.querySelector(".hud-sub").textContent = sub;
